@@ -156,20 +156,28 @@ body.btnmode .say { font-size: calc(var(--u) * 4.6); margin-top: calc(var(--u) *
 .tate .g { display: grid; grid-template-columns: .75em 1ch 1ch; justify-items: center; }
 .tate .bar { grid-column: 1 / 4; width: 100%; border-top: .075em solid var(--ink); margin: .06em 0 .04em; }
 .tate .ans { grid-column: 2 / 4; display: flex; justify-content: center; color: var(--hero); min-height: 1.04em; }
-/* 一の位のバツ */
+/* バツは「ひく数」だけに（ひかれる数の一の位は消さない） */
 .batsu {
   position: absolute; pointer-events: none;
-  left: calc(.75em + 1ch - .08em); top: -.12em; width: calc(1ch + .16em); height: 2.3em;
+  left: calc(.75em + 1ch - .06em); top: calc(1.04em + .1em); width: calc(1ch + .12em); height: .86em;
 }
-.batsu svg { width: 100%; height: 100%; overflow: visible; opacity: .85; }
-.batsu path { stroke: var(--ng); stroke-width: 4; stroke-linecap: round; fill: none; stroke-dasharray: 80; stroke-dashoffset: 80; }
-.batsu.show path { transition: stroke-dashoffset .22s ease-out; stroke-dashoffset: 0; }
-.batsu.show path + path { transition-delay: .14s; }
-/* ペアの数（ひく数の右に） */
+.batsu svg { width: 100%; height: 100%; overflow: visible; opacity: .9; }
+.batsu path { stroke: var(--ng); stroke-width: 3.6; stroke-linecap: round; fill: none; stroke-dasharray: 32; stroke-dashoffset: 32; }
+.batsu.show path { transition: stroke-dashoffset .2s ease-out; stroke-dashoffset: 0; }
+.batsu.show path + path { transition-delay: .12s; }
+/* ペアの数（バツの横で光る） */
 .pair {
-  position: absolute; left: calc(.75em + 2ch + .55em); top: 1.04em;
+  position: absolute; left: calc(.75em + 2ch + .3em); top: 1.04em;
   display: flex; align-items: center; height: 1.04em;
   font-size: 1em; color: var(--hero); white-space: nowrap;
+  text-shadow: 0 0 .12em rgba(247,147,30,.55), 0 0 .35em rgba(255,200,80,.55);
+}
+.pair.show { animation: kira 1.6s ease-out; }
+@keyframes kira {
+  0%   { transform: scale(.6); text-shadow: 0 0 0 rgba(255,210,90,0); }
+  25%  { transform: scale(1.12); text-shadow: 0 0 .25em rgba(255,210,90,.95), 0 0 .6em rgba(255,190,60,.8); }
+  55%  { transform: scale(1); }
+  100% { transform: scale(1); text-shadow: 0 0 .12em rgba(247,147,30,.55), 0 0 .35em rgba(255,200,80,.55); }
 }
 .pair small { font-size: .32em; color: var(--sub); margin-right: .25em; font-weight: 800; }
 

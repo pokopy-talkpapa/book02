@@ -166,7 +166,7 @@
           <span class="bar"></span>
           <span class="ans reveal" data-s="${q.can ? 1 : 9}">${q.m - q.s}</span>
         </div>
-        ${q.can ? '' : `<div class="batsu" data-s="1"><svg viewBox="0 0 30 90"><path d="M4 8 L26 82"/><path d="M26 8 L4 82"/></svg></div>
+        ${q.can ? '' : `<div class="batsu" data-s="1"><svg viewBox="0 0 30 30"><path d="M4 4 L26 26"/><path d="M26 4 L4 26"/></svg></div>
         <div class="pair reveal" data-s="2">${10 - q.s}</div>`}
       </div>`;
     }
