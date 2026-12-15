@@ -158,7 +158,7 @@
         <span class="eq" data-s="2"><span>=</span><span class="acc">${q.m - q.s}</span></span>
       </div></div>`;
     } else {
-      steps = q.can ? 1 : 2;
+      steps = 1;   // 引ける・引けない どちらも1回で出す（めくる回数をそろえる）
       const ones = q.m % 10;
       card.innerHTML = `<div class="tate"><div class="g">
           <span></span><span>1</span><span>${ones}</span>
@@ -167,7 +167,7 @@
           <span class="ans reveal" data-s="${q.can ? 1 : 9}">${q.m - q.s}</span>
         </div>
         ${q.can ? '' : `<div class="batsu" data-s="1"><svg viewBox="0 0 30 30"><path d="M4 4 L26 26"/><path d="M26 4 L4 26"/></svg></div>
-        <div class="pair reveal" data-s="2">${10 - q.s}</div>`}
+        <div class="pair reveal" data-s="1">${10 - q.s}</div>`}
       </div>`;
     }
   }
@@ -235,11 +235,11 @@
     }
     if (el) el.classList.add('ok');
     if (mode === 'hikeru' && stage === 'judge' && !q.can) {
-      // 引けない → バツを出して、ペアの数を聞く
+      // 引けない → バツと光るペアの数を同時に出して、次へ（引けるときと同じ間合い）
       step = 1; showUpTo(1); SE.batsu();
       card.classList.add('shake'); setTimeout(() => card.classList.remove('shake'), 450);
       pad.classList.add('lock');
-      setTimeout(() => { stage = 'pair'; pad.classList.remove('lock'); digits(); }, 550);
+      setTimeout(newQuestion, 1600);
       return;
     }
     step = steps; showUpTo(steps); SE.ok();
