@@ -1,0 +1,210 @@
+:root {
+  --bg:      #EAF7F5;
+  --ink:     #3C2415;
+  --sub:     #7a685f;
+  --accent:  #4DBCBC;
+  --hero:    #F7931E;
+  --ng:      #e0453a;
+  --line:    rgba(60,36,21,.16);
+  --u: min(1vw, 1.6vh);            /* 画面の大きさの目安 */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "BIZ UDPGothic", "Yu Gothic Medium", "Noto Sans JP", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+    var(--bg);
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+body.idle, body.idle * { cursor: none !important; }
+button { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- メニュー ---------- */
+#menu {
+  position: fixed; inset: 0;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * 2.4);
+  padding: 4vh 4vw;
+}
+body.menu #menu { display: flex; }
+body.menu #play, body.menu #tools { display: none; }
+#menu .items {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 2.4);
+  width: min(1200px, 92vw);
+}
+#menu a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * 1.6);
+  background: #fff; border-radius: calc(var(--u) * 3);
+  padding: calc(var(--u) * 3) calc(var(--u) * 1.5);
+  min-height: calc(var(--u) * 26);
+  color: var(--ink); text-decoration: none;
+  box-shadow: 0 calc(var(--u) * .5) 0 rgba(60,36,21,.10), 0 calc(var(--u) * 1) calc(var(--u) * 2.4) rgba(30,90,85,.12);
+  transition: transform .1s, box-shadow .1s;
+}
+#menu a:active { transform: translateY(calc(var(--u) * .4)); box-shadow: 0 calc(var(--u) * .1) 0 rgba(60,36,21,.10); }
+#menu .ex { font-weight: 900; font-size: calc(var(--u) * 6.4); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#menu .ex.col { display: inline-grid; grid-template-columns: auto auto auto; justify-content: center; font-size: calc(var(--u) * 4.4); line-height: 1.05; column-gap: .12em; }
+#menu .ex.col .bar { grid-column: 1 / 4; border-top: .09em solid var(--ink); margin-top: .1em; }
+#menu .lbl { font-weight: 800; font-size: calc(var(--u) * 2.2); color: var(--sub); text-align: center; line-height: 1.35; }
+#menu .no { font-weight: 800; font-size: calc(var(--u) * 1.6); color: var(--sub); opacity: .7; font-variant-numeric: tabular-nums; }
+@media (max-aspect-ratio: 1/1) {
+  #menu .items { grid-template-columns: 1fr; width: min(560px, 90vw); }
+  #menu a { min-height: 0; flex-direction: row; gap: 6vw; padding: 3.2vh 5vw; justify-content: flex-start; }
+  #menu .ex { font-size: 9vw; min-width: 30vw; text-align: center; }
+  #menu .ex.col { font-size: 6vw; }
+  #menu .lbl { font-size: 4vw; text-align: left; }
+  #menu .no { display: none; }
+}
+
+/* ---------- 道具 ---------- */
+#tools {
+  position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+  display: flex; gap: 8px; align-items: center; z-index: 20;
+  transition: opacity .4s;
+}
+body.idle #tools { opacity: 0; pointer-events: none; }
+.tool {
+  height: 46px; min-width: 46px; padding: 0 10px; border: none; border-radius: 14px;
+  background: rgba(255,255,255,.85); color: var(--sub);
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0,0,0,.12);
+  transition: transform .08s, background .2s, color .2s;
+}
+.tool:active { transform: translateY(2px); box-shadow: none; }
+.tool svg { width: 24px; height: 24px; }
+.tool .txt { font-weight: 900; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tool.on { background: var(--accent); color: #fff; }
+.tool .off-line { display: none; }
+.tool.muted .off-line { display: inline; }
+.tool.muted .wave { display: none; }
+.seg {
+  display: flex; height: 46px; border-radius: 14px; overflow: hidden;
+  background: rgba(255,255,255,.85); box-shadow: 0 2px 0 rgba(0,0,0,.12);
+}
+.seg button {
+  border: none; background: transparent; cursor: pointer; padding: 0 12px;
+  display: grid; place-items: center; color: var(--sub);
+  font-weight: 900; font-size: 15px;
+  transition: background .2s, color .2s;
+}
+.seg button svg { width: 24px; height: 24px; }
+.seg button.on { background: var(--accent); color: #fff; }
+body.btnmode #btnAuto { opacity: .35; pointer-events: none; }
+
+/* ---------- 問題 ---------- */
+#play { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#card {
+  position: relative;
+  background: #fff;
+  border-radius: calc(var(--u) * 4);
+  box-shadow: 0 calc(var(--u) * .6) 0 rgba(60,36,21,.10), 0 calc(var(--u) * 1.4) calc(var(--u) * 3) rgba(30,90,85,.13);
+  width: min(86vw, calc(var(--u) * 92));
+  height: min(64vh, calc(var(--u) * 50));
+  display: grid; place-items: center;
+  transition: transform .35s cubic-bezier(.3,1.3,.5,1), opacity .25s;
+}
+body.btnmode #card { height: min(52vh, calc(var(--u) * 42)); margin-bottom: calc(var(--u) * 2); }
+#card.out { opacity: 0; transform: translateY(-3%) scale(.97); }
+#card.in  { opacity: 0; transform: translateY(3%) scale(.97); transition: none; }
+#card.shake { animation: shake .42s; }
+@keyframes shake {
+  0%,100% { translate: 0 0; } 20% { translate: -2.2% 0; } 40% { translate: 1.8% 0; } 60% { translate: -1.2% 0; } 80% { translate: .6% 0; }
+}
+.reveal { opacity: 0; transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); transform: scale(.7); }
+.reveal.show { opacity: 1; transform: scale(1); }
+.acc { color: var(--hero); }
+
+/* 横の式（たし算・ひき算） */
+.yoko { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); }
+.yoko .row {
+  display: flex; align-items: baseline;
+  font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums;
+  font-size: calc(var(--u) * 15);
+}
+body.btnmode .yoko .row { font-size: calc(var(--u) * 12.5); }
+.yoko .op { margin: 0 .16em; }
+.yoko .t { position: relative; display: inline-block; }
+.yoko .eq { display: inline-block; white-space: nowrap; overflow: hidden; max-width: 0; transition: max-width .35s ease; }
+.yoko .eq.show { max-width: 4em; }
+.yoko .eq span { margin-left: .16em; }
+/* 数の下にでる小さな答え（分け方・ペアの数） */
+.under {
+  position: absolute; left: 50%; top: 100%;
+  margin-top: .12em;
+  transform: translateX(-50%) scale(.7);
+  font-size: .36em; white-space: nowrap; color: var(--hero);
+}
+.under.show { transform: translateX(-50%) scale(1); }
+.say {
+  font-weight: 900; font-size: calc(var(--u) * 5.6); line-height: 1;
+  color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums;
+  min-height: 1em; margin-top: calc(var(--u) * 5.5);
+}
+body.btnmode .say { font-size: calc(var(--u) * 4.6); margin-top: calc(var(--u) * 4.6); }
+.say b { color: var(--hero); font-weight: 900; }
+
+/* 筆算 */
+.tate { position: relative; font-weight: 900; line-height: 1.04; font-variant-numeric: tabular-nums; font-size: calc(var(--u) * 13); }
+body.btnmode .tate { font-size: calc(var(--u) * 10.5); }
+.tate .g { display: grid; grid-template-columns: .75em 1ch 1ch; justify-items: center; }
+.tate .bar { grid-column: 1 / 4; width: 100%; border-top: .075em solid var(--ink); margin: .06em 0 .04em; }
+.tate .ans { grid-column: 2 / 4; display: flex; justify-content: center; color: var(--hero); min-height: 1.04em; }
+/* 一の位のバツ */
+.batsu {
+  position: absolute; pointer-events: none;
+  left: calc(.75em + 1ch - .08em); top: -.12em; width: calc(1ch + .16em); height: 2.3em;
+}
+.batsu svg { width: 100%; height: 100%; overflow: visible; opacity: .85; }
+.batsu path { stroke: var(--ng); stroke-width: 4; stroke-linecap: round; fill: none; stroke-dasharray: 80; stroke-dashoffset: 80; }
+.batsu.show path { transition: stroke-dashoffset .22s ease-out; stroke-dashoffset: 0; }
+.batsu.show path + path { transition-delay: .14s; }
+/* ペアの数（ひく数の右に） */
+.pair {
+  position: absolute; left: calc(.75em + 2ch + .55em); top: 1.04em;
+  display: flex; align-items: center; height: 1.04em;
+  font-size: 1em; color: var(--hero); white-space: nowrap;
+}
+.pair small { font-size: .32em; color: var(--sub); margin-right: .25em; font-weight: 800; }
+
+/* ---------- ボタンで答える ---------- */
+#pad {
+  display: none; flex-wrap: wrap; justify-content: center;
+  gap: clamp(6px, 1vw, 12px);
+  width: min(96vw, 1100px);
+  min-height: clamp(52px, 12vh, 104px);
+}
+body.btnmode #pad { display: flex; }
+#pad button {
+  min-width: clamp(52px, 8.4vw, 100px); height: clamp(52px, 12vh, 100px);
+  padding: 0 .4em;
+  border: none; border-radius: 18px; cursor: pointer; background: #fff;
+  font-weight: 900; font-size: clamp(24px, 4vw, 46px); font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 0 rgba(60,36,21,.13);
+  transition: transform .08s, box-shadow .08s, background .2s, color .2s;
+}
+#pad button.wide { min-width: clamp(150px, 26vw, 320px); font-size: clamp(22px, 3.4vw, 40px); display: inline-flex; align-items: center; justify-content: center; gap: .3em; }
+#pad button.wide svg { width: 1em; height: 1em; }
+#pad button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(60,36,21,.13); }
+#pad button.ng { animation: shake .42s; background: #ffe4e1; color: var(--ng); }
+#pad button.ok { background: var(--hero); color: #fff; }
+#pad.lock button { pointer-events: none; }
+
+/* 自動のときの のこり時間 */
+#autoBar { position: fixed; left: 0; bottom: 0; height: 5px; width: 100%; background: var(--accent); opacity: .5; transform-origin: 0 50%; transform: scaleX(0); }
+
+@media (max-width: 720px) {
+  .tool { height: 40px; min-width: 40px; padding: 0 8px; }
+  .seg { height: 40px; } .seg button { padding: 0 9px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  :root { --u: min(1.25vw, 1.1vh); }
+  #card { width: 92vw; height: 50vh; }
+  body.btnmode #card { height: 44vh; }
+  #play { padding-top: 40px; }
+}
