@@ -58,9 +58,9 @@
     document.body.classList.add('menu');
     const tate = '<span class="ex col"><span></span><span>1</span><span>3</span><span>−</span><span></span><span>8</span><span class="bar"></span></span>';
     const menu = h(`<main id="menu"><div class="items">
-      <a href="20/"><span class="ex">9 + 4</span><span class="lbl">たし算</span><span class="no">No.20</span></a>
-      <a href="21/"><span class="ex">14 − 9</span><span class="lbl">ひき算</span><span class="no">No.21</span></a>
-      <a href="22/">${tate}<span class="lbl">一の位、<br>引ける？引けない？</span><span class="no">No.22</span></a>
+      <a href="20/"><span class="exbox"><span class="ex">9 + 4</span></span><span class="lbl">たし算</span></a>
+      <a href="21/"><span class="exbox"><span class="ex">14 − 9</span></span><span class="lbl">ひき算</span></a>
+      <a href="22/"><span class="exbox">${tate}</span><span class="lbl">一の位、<br>引ける？引けない？</span></a>
     </div></main>`);
     document.body.appendChild(menu);
     return;

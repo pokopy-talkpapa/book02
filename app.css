@@ -38,8 +38,9 @@ body.menu #play, body.menu #tools { display: none; }
   width: min(1200px, 92vw);
 }
 #menu a {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: calc(var(--u) * 1.6);
+  /* 3枚とも「式の箱（同じ高さ）」＋「名前（2行ぶん）」でそろえる */
+  display: grid; grid-template-rows: calc(var(--u) * 13) calc(var(--u) * 2.2 * 1.35 * 2); justify-items: center; align-content: center;
+  gap: calc(var(--u) * 2);
   background: #fff; border-radius: calc(var(--u) * 3);
   padding: calc(var(--u) * 3) calc(var(--u) * 1.5);
   min-height: calc(var(--u) * 26);
@@ -48,18 +49,19 @@ body.menu #play, body.menu #tools { display: none; }
   transition: transform .1s, box-shadow .1s;
 }
 #menu a:active { transform: translateY(calc(var(--u) * .4)); box-shadow: 0 calc(var(--u) * .1) 0 rgba(60,36,21,.10); }
-#menu .ex { font-weight: 900; font-size: calc(var(--u) * 6.4); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#menu .exbox { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+#menu .ex { font-weight: 900; font-size: calc(var(--u) * 5.2); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #menu .ex.col { display: inline-grid; grid-template-columns: auto auto auto; justify-content: center; font-size: calc(var(--u) * 4.4); line-height: 1.05; column-gap: .12em; }
 #menu .ex.col .bar { grid-column: 1 / 4; border-top: .09em solid var(--ink); margin-top: .1em; }
-#menu .lbl { font-weight: 800; font-size: calc(var(--u) * 2.2); color: var(--sub); text-align: center; line-height: 1.35; }
-#menu .no { font-weight: 800; font-size: calc(var(--u) * 1.6); color: var(--sub); opacity: .7; font-variant-numeric: tabular-nums; }
+#menu .lbl { font-weight: 800; font-size: calc(var(--u) * 2.2); color: var(--sub); text-align: center; line-height: 1.35; white-space: nowrap; align-self: start; }
 @media (max-aspect-ratio: 1/1) {
   #menu .items { grid-template-columns: 1fr; width: min(560px, 90vw); }
-  #menu a { min-height: 0; flex-direction: row; gap: 6vw; padding: 3.2vh 5vw; justify-content: flex-start; }
-  #menu .ex { font-size: 9vw; min-width: 30vw; text-align: center; }
+  #menu a { min-height: 0; display: flex; flex-direction: row; align-items: center; gap: 6vw; padding: 3.2vh 5vw; justify-content: flex-start; }
+  #menu .exbox { width: 30vw; height: auto; flex: none; }
+  #menu .ex { font-size: 9vw; }
+  #menu .lbl { align-self: center; white-space: normal; }
   #menu .ex.col { font-size: 6vw; }
   #menu .lbl { font-size: 4vw; text-align: left; }
-  #menu .no { display: none; }
 }
 
 /* ---------- 道具 ---------- */
