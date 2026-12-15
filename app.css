@@ -105,11 +105,11 @@ body.btnmode #btnAuto { opacity: .35; pointer-events: none; }
   border-radius: calc(var(--u) * 4);
   box-shadow: 0 calc(var(--u) * .6) 0 rgba(60,36,21,.10), 0 calc(var(--u) * 1.4) calc(var(--u) * 3) rgba(30,90,85,.13);
   width: min(86vw, calc(var(--u) * 92));
-  height: min(64vh, calc(var(--u) * 50));
+  height: min(54vh, calc(var(--u) * 44));
+  margin-bottom: calc(var(--u) * 2);
   display: grid; place-items: center;
   transition: transform .35s cubic-bezier(.3,1.3,.5,1), opacity .25s;
 }
-body.btnmode #card { height: min(52vh, calc(var(--u) * 42)); margin-bottom: calc(var(--u) * 2); }
 #card.out { opacity: 0; transform: translateY(-3%) scale(.97); }
 #card.in  { opacity: 0; transform: translateY(3%) scale(.97); transition: none; }
 #card.shake { animation: shake .42s; }
@@ -125,13 +125,13 @@ body.btnmode #card { height: min(52vh, calc(var(--u) * 42)); margin-bottom: calc
 .yoko .row {
   display: flex; align-items: baseline;
   font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums;
-  font-size: calc(var(--u) * 15);
+  font-size: calc(var(--u) * 12.5);
 }
-body.btnmode .yoko .row { font-size: calc(var(--u) * 12.5); }
 .yoko .op { margin: 0 .16em; }
 .yoko .t { position: relative; display: inline-block; }
-.yoko .eq { display: inline-block; white-space: nowrap; overflow: hidden; max-width: 0; transition: max-width .35s ease; }
-.yoko .eq.show { max-width: 4em; }
+/* 答えの場所は はじめから取っておく（出てきても式が動かない） */
+.yoko .eq { display: inline-block; white-space: nowrap; opacity: 0; transition: opacity .25s; }
+.yoko .eq.show { opacity: 1; }
 .yoko .eq span { margin-left: .16em; }
 /* 数の下にでる小さな答え（分け方・ペアの数） */
 .under {
@@ -150,8 +150,7 @@ body.btnmode .say { font-size: calc(var(--u) * 4.6); margin-top: calc(var(--u) *
 .say b { color: var(--hero); font-weight: 900; }
 
 /* 筆算 */
-.tate { position: relative; font-weight: 900; line-height: 1.04; font-variant-numeric: tabular-nums; font-size: calc(var(--u) * 13); }
-body.btnmode .tate { font-size: calc(var(--u) * 10.5); }
+.tate { position: relative; font-weight: 900; line-height: 1.04; font-variant-numeric: tabular-nums; font-size: calc(var(--u) * 11); }
 .tate .g { display: grid; grid-template-columns: .75em 1ch 1ch; justify-items: center; }
 .tate .bar { grid-column: 1 / 4; width: 100%; border-top: .075em solid var(--ink); margin: .06em 0 .04em; }
 .tate .ans { grid-column: 2 / 4; display: flex; justify-content: center; color: var(--hero); min-height: 1.04em; }
@@ -174,12 +173,12 @@ body.btnmode .tate { font-size: calc(var(--u) * 10.5); }
 
 /* ---------- ボタンで答える ---------- */
 #pad {
-  display: none; flex-wrap: wrap; justify-content: center;
+  display: flex; visibility: hidden; flex-wrap: wrap; justify-content: center; align-content: flex-start;
   gap: clamp(6px, 1vw, 12px);
   width: min(96vw, 1100px);
-  min-height: clamp(52px, 12vh, 104px);
+  height: clamp(52px, 12vh, 104px);  /* 高さは固定：ボタンが変わっても式が動かない */
 }
-body.btnmode #pad { display: flex; }
+body.btnmode #pad { visibility: visible; }
 #pad button {
   min-width: clamp(52px, 8.4vw, 100px); height: clamp(52px, 12vh, 100px);
   padding: 0 .4em;
@@ -204,7 +203,7 @@ body.btnmode #pad { display: flex; }
 }
 @media (max-aspect-ratio: 1/1) {
   :root { --u: min(1.25vw, 1.1vh); }
-  #card { width: 92vw; height: 50vh; }
-  body.btnmode #card { height: 44vh; }
+  #card { width: 92vw; height: 44vh; }
   #play { padding-top: 40px; }
+  #pad { height: calc(clamp(52px, 12vh, 100px) * 2 + 12px); }
 }
